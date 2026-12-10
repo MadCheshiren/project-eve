@@ -1,0 +1,163 @@
+{
+  "rank": 16,
+  "alpha": 32.0,
+  "adapters": {
+    "cachalot_extractor": {
+      "name": "cachalot_extractor",
+      "path": "/content/drive/MyDrive/project_eve_40m/loras/cachalot_extractor.pt",
+      "size_kb": 330.7,
+      "trainable_params": 163840,
+      "base_val_loss": 1.1556,
+      "best_val_loss": 0.1198,
+      "val_loss_drop": 1.0359,
+      "best_step": 450,
+      "elapsed_s": 173.7,
+      "history": [
+        {
+          "step": 0,
+          "unseen_val_loss": 1.1556,
+          "is_best": true
+        },
+        {
+          "step": 100,
+          "unseen_val_loss": 0.383,
+          "is_best": true
+        },
+        {
+          "step": 200,
+          "unseen_val_loss": 0.1658,
+          "is_best": true
+        },
+        {
+          "step": 300,
+          "unseen_val_loss": 0.1319,
+          "is_best": true
+        },
+        {
+          "step": 400,
+          "unseen_val_loss": 0.1225,
+          "is_best": true
+        },
+        {
+          "step": 450,
+          "unseen_val_loss": 0.1198,
+          "is_best": true
+        }
+      ]
+    },
+    "cachalot_reader": {
+      "name": "cachalot_reader",
+      "path": "/content/drive/MyDrive/project_eve_40m/loras/cachalot_reader.pt",
+      "size_kb": 330.7,
+      "trainable_params": 163840,
+      "base_val_loss": 0.9862,
+      "best_val_loss": 0.1942,
+      "val_loss_drop": 0.792,
+      "best_step": 411,
+      "elapsed_s": 158.7,
+      "history": [
+        {
+          "step": 0,
+          "unseen_val_loss": 0.9862,
+          "is_best": true
+        },
+        {
+          "step": 100,
+          "unseen_val_loss": 0.4072,
+          "is_best": true
+        },
+        {
+          "step": 200,
+          "unseen_val_loss": 0.2415,
+          "is_best": true
+        },
+        {
+          "step": 300,
+          "unseen_val_loss": 0.204,
+          "is_best": true
+        },
+        {
+          "step": 400,
+          "unseen_val_loss": 0.1947,
+          "is_best": true
+        },
+        {
+          "step": 411,
+          "unseen_val_loss": 0.1942,
+          "is_best": true
+        }
+      ]
+    },
+    "strict_json_extractor": {
+      "name": "strict_json_extractor",
+      "path": "/content/drive/MyDrive/project_eve_40m/loras/strict_json_extractor.pt",
+      "size_kb": 330.7,
+      "trainable_params": 163840,
+      "base_val_loss": 4.1364,
+      "best_val_loss": 2.2384,
+      "val_loss_drop": 1.898,
+      "best_step": 300,
+      "elapsed_s": 151.6,
+      "history": [
+        {
+          "step": 0,
+          "unseen_val_loss": 4.1364,
+          "is_best": true
+        },
+        {
+          "step": 100,
+          "unseen_val_loss": 2.3947,
+          "is_best": true
+        },
+        {
+          "step": 200,
+          "unseen_val_loss": 2.2542,
+          "is_best": true
+        },
+        {
+          "step": 300,
+          "unseen_val_loss": 2.2384,
+          "is_best": true
+        },
+        {
+          "step": 400,
+          "unseen_val_loss": 2.2689,
+          "is_best": false
+        },
+        {
+          "step": 411,
+          "unseen_val_loss": 2.2686,
+          "is_best": false
+        }
+      ]
+    }
+  },
+  "swap_and_zero_forgetting": {
+    "max_unmount_logit_diff": 0.0,
+    "adapter_active_max_logit_delta": {
+      "cachalot_extractor": 13.375,
+      "cachalot_reader": 12.375,
+      "strict_json_extractor": 15.375
+    },
+    "swap_median_us": 144.67,
+    "swap_p99_us": 158.54
+  },
+  "fineweb_ppl_mounted_vs_base": {
+    "base_sft_v2": {
+      "fw_val_loss": 3.5682,
+      "fw_val_ppl": 35.45
+    },
+    "cachalot_extractor": {
+      "fw_val_loss": 3.5932,
+      "fw_val_ppl": 36.35
+    },
+    "cachalot_reader": {
+      "fw_val_loss": 3.59,
+      "fw_val_ppl": 36.23
+    },
+    "strict_json_extractor": {
+      "fw_val_loss": 3.6101,
+      "fw_val_ppl": 36.97
+    }
+  }
+}

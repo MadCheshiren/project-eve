@@ -1,0 +1,40 @@
+{
+  "base_fw_loss": 3.3872,
+  "history": [
+    {
+      "step": 250,
+      "fw_val_loss": 3.4772,
+      "fw_val_ppl": 32.37,
+      "cachalot_val_loss": 0.2003,
+      "is_best": true
+    },
+    {
+      "step": 500,
+      "fw_val_loss": 3.5369,
+      "fw_val_ppl": 34.36,
+      "cachalot_val_loss": 0.1684,
+      "is_best": true
+    },
+    {
+      "step": 750,
+      "fw_val_loss": 3.5682,
+      "fw_val_ppl": 35.45,
+      "cachalot_val_loss": 0.1485,
+      "is_best": true
+    },
+    {
+      "step": 1000,
+      "fw_val_loss": 3.5824,
+      "fw_val_ppl": 35.96,
+      "cachalot_val_loss": 0.1516,
+      "is_best": false
+    },
+    {
+      "step": 1250,
+      "fw_val_loss": 3.5857,
+      "fw_val_ppl": 36.08,
+      "cachalot_val_loss": 0.1538,
+      "is_best": false
+    }
+  ]
+}

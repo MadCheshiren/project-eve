@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eve-slm"
+version = "0.2.6"
+description = "Project Eve — Ultra-efficient looped KDA + Gated GQA small language model with hot-swappable Attention-only GQA LoRA cartridges and Cachalot v0.4.0 integration"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.3.0",
+    "tokenizers>=0.19.0",
+]
+
+[project.optional-dependencies]
+cuda = ["flash-linear-attention", "einops", "datasets"]
+space = ["gradio>=4.44.0", "huggingface_hub>=0.24.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["eve_slm*"]

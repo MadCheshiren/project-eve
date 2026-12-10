@@ -1,0 +1,122 @@
+{
+  "selected_base_lr": 0.0003,
+  "runs": [
+    {
+      "base_lr": 0.0001,
+      "val_loss_400": 6.8096,
+      "rms_trace": {
+        "100": {
+          "prelude": 0.037,
+          "loop_1": 0.172,
+          "loop_2": 0.372,
+          "loop_3": 0.575,
+          "polish": 1.005
+        },
+        "200": {
+          "prelude": 0.039,
+          "loop_1": 0.141,
+          "loop_2": 0.316,
+          "loop_3": 0.497,
+          "polish": 1.015
+        },
+        "300": {
+          "prelude": 0.038,
+          "loop_1": 0.109,
+          "loop_2": 0.214,
+          "loop_3": 0.323,
+          "polish": 1.023
+        },
+        "400": {
+          "prelude": 0.038,
+          "loop_1": 0.101,
+          "loop_2": 0.189,
+          "loop_3": 0.278,
+          "polish": 1.033
+        }
+      },
+      "loop3_drift_200_to_400": 0.559,
+      "stable": true,
+      "tok_per_s": 13608.0,
+      "est_1b_hours": 20.41,
+      "elapsed_s": 361.2
+    },
+    {
+      "base_lr": 0.0002,
+      "val_loss_400": 6.4207,
+      "rms_trace": {
+        "100": {
+          "prelude": 0.038,
+          "loop_1": 0.235,
+          "loop_2": 0.499,
+          "loop_3": 0.765,
+          "polish": 1.011
+        },
+        "200": {
+          "prelude": 0.044,
+          "loop_1": 0.143,
+          "loop_2": 0.278,
+          "loop_3": 0.416,
+          "polish": 1.027
+        },
+        "300": {
+          "prelude": 0.046,
+          "loop_1": 0.121,
+          "loop_2": 0.221,
+          "loop_3": 0.322,
+          "polish": 1.045
+        },
+        "400": {
+          "prelude": 0.046,
+          "loop_1": 0.113,
+          "loop_2": 0.202,
+          "loop_3": 0.291,
+          "polish": 1.062
+        }
+      },
+      "loop3_drift_200_to_400": 0.7,
+      "stable": true,
+      "tok_per_s": 14086.0,
+      "est_1b_hours": 19.72,
+      "elapsed_s": 349.0
+    },
+    {
+      "base_lr": 0.0003,
+      "val_loss_400": 6.2354,
+      "rms_trace": {
+        "100": {
+          "prelude": 0.043,
+          "loop_1": 0.206,
+          "loop_2": 0.467,
+          "loop_3": 0.733,
+          "polish": 1.017
+        },
+        "200": {
+          "prelude": 0.057,
+          "loop_1": 0.161,
+          "loop_2": 0.299,
+          "loop_3": 0.438,
+          "polish": 1.038
+        },
+        "300": {
+          "prelude": 0.059,
+          "loop_1": 0.139,
+          "loop_2": 0.243,
+          "loop_3": 0.347,
+          "polish": 1.063
+        },
+        "400": {
+          "prelude": 0.057,
+          "loop_1": 0.128,
+          "loop_2": 0.218,
+          "loop_3": 0.306,
+          "polish": 1.088
+        }
+      },
+      "loop3_drift_200_to_400": 0.699,
+      "stable": true,
+      "tok_per_s": 14090.0,
+      "est_1b_hours": 19.71,
+      "elapsed_s": 348.8
+    }
+  ]
+}

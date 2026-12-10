@@ -1,0 +1,1150 @@
+[
+  {
+    "step": 500,
+    "tokens_m": 12.29,
+    "val_loss": 6.3107,
+    "val_ppl": 550.45,
+    "rms": {
+      "prelude": 0.036,
+      "loop_1": 0.089,
+      "loop_2": 0.162,
+      "loop_3": 0.236,
+      "polish": 1.057
+    },
+    "sample": " the time to be an even number of the authors and a 180 years of the own and the political needs in the research that th"
+  },
+  {
+    "step": 1000,
+    "tokens_m": 24.58,
+    "val_loss": 5.5691,
+    "val_ppl": 262.2,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.075,
+      "loop_2": 0.122,
+      "loop_3": 0.169,
+      "polish": 1.188
+    },
+    "sample": " the disease. The same condition is also used to develop the body of the water. The rate of individuals are a number of "
+  },
+  {
+    "step": 1500,
+    "tokens_m": 36.86,
+    "val_loss": 5.11,
+    "val_ppl": 165.68,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.073,
+      "loop_2": 0.113,
+      "loop_3": 0.153,
+      "polish": 1.321
+    },
+    "sample": " a amount of sustainable systems that will continue to protect the particles. The new system, the international system, "
+  },
+  {
+    "step": 2000,
+    "tokens_m": 49.15,
+    "val_loss": 4.8059,
+    "val_ppl": 122.22,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.072,
+      "loop_2": 0.109,
+      "loop_3": 0.147,
+      "polish": 1.455
+    },
+    "sample": " a very high-dimensional energy system. The energy systems are like a similar complex object that is necessary for the e"
+  },
+  {
+    "step": 2500,
+    "tokens_m": 61.44,
+    "val_loss": 4.5331,
+    "val_ppl": 93.05,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.073,
+      "loop_2": 0.111,
+      "loop_3": 0.152,
+      "polish": 1.585
+    },
+    "sample": " the energy generation of the planet, the solar system, and the universe, and the power system. The solar system is the "
+  },
+  {
+    "step": 3000,
+    "tokens_m": 73.73,
+    "val_loss": 4.3791,
+    "val_ppl": 79.76,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.074,
+      "loop_2": 0.113,
+      "loop_3": 0.155,
+      "polish": 1.709
+    },
+    "sample": " a large array of solar panels, and a large fraction of the solar panels (a single part of the solar panels) will be mad"
+  },
+  {
+    "step": 3500,
+    "tokens_m": 86.02,
+    "val_loss": 4.2579,
+    "val_ppl": 70.66,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.075,
+      "loop_2": 0.115,
+      "loop_3": 0.16,
+      "polish": 1.827
+    },
+    "sample": " a group of poles that are in a deep circle that are completely different from the temperature of the sun. This is usual"
+  },
+  {
+    "step": 4000,
+    "tokens_m": 98.3,
+    "val_loss": 4.1637,
+    "val_ppl": 64.31,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.077,
+      "loop_2": 0.119,
+      "loop_3": 0.166,
+      "polish": 1.942
+    },
+    "sample": " a series of billions of cubic feet, each with a smaller, bigger and smaller square foot. The project is designed to hel"
+  },
+  {
+    "step": 4500,
+    "tokens_m": 110.59,
+    "val_loss": 4.0803,
+    "val_ppl": 59.16,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.078,
+      "loop_2": 0.122,
+      "loop_3": 0.172,
+      "polish": 2.048
+    },
+    "sample": " a different solar system, with the result of a large solar system that has been removed from the solar system. The sola"
+  },
+  {
+    "step": 5000,
+    "tokens_m": 122.88,
+    "val_loss": 4.0353,
+    "val_ppl": 56.56,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.079,
+      "loop_2": 0.126,
+      "loop_3": 0.179,
+      "polish": 2.147
+    },
+    "sample": " the solar system. The solar system consists of a large solar system, consisting of the solar system. The solar system c"
+  },
+  {
+    "step": 5500,
+    "tokens_m": 135.17,
+    "val_loss": 3.9736,
+    "val_ppl": 53.18,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.08,
+      "loop_2": 0.128,
+      "loop_3": 0.183,
+      "polish": 2.242
+    },
+    "sample": " a series of low-carbon systems. The main flow of solar energy is converted into electricity. The solar system is divide"
+  },
+  {
+    "step": 6000,
+    "tokens_m": 147.46,
+    "val_loss": 3.9357,
+    "val_ppl": 51.2,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.08,
+      "loop_2": 0.131,
+      "loop_3": 0.188,
+      "polish": 2.332
+    },
+    "sample": " the sun, and the sun. The solar system was built by the sun that is just above the sun. It was built in 1949 by"
+  },
+  {
+    "step": 6500,
+    "tokens_m": 159.74,
+    "val_loss": 3.8978,
+    "val_ppl": 49.29,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.081,
+      "loop_2": 0.135,
+      "loop_3": 0.194,
+      "polish": 2.419
+    },
+    "sample": " a number of components that are important for the development of solar energy. The solar system consists of the followi"
+  },
+  {
+    "step": 7000,
+    "tokens_m": 172.03,
+    "val_loss": 3.8673,
+    "val_ppl": 47.81,
+    "rms": {
+      "prelude": 0.048,
+      "loop_1": 0.083,
+      "loop_2": 0.137,
+      "loop_3": 0.199,
+      "polish": 2.498
+    },
+    "sample": " a single solar panel that can be used to power a solar cell or a solar panel. The solar panel contains one solar panel "
+  },
+  {
+    "step": 7500,
+    "tokens_m": 184.32,
+    "val_loss": 3.8509,
+    "val_ppl": 47.03,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.083,
+      "loop_2": 0.139,
+      "loop_3": 0.202,
+      "polish": 2.576
+    },
+    "sample": " a network of carbon- and hydrogen- and hydrogen- and hydrogen- and hydrogen- and hydrogen- and hydrogen- and hydrogen- "
+  },
+  {
+    "step": 8000,
+    "tokens_m": 196.61,
+    "val_loss": 3.8109,
+    "val_ppl": 45.19,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.084,
+      "loop_2": 0.141,
+      "loop_3": 0.207,
+      "polish": 2.649
+    },
+    "sample": " two parts: a solar cell with a solar cell with a solar cell and a solar cell with a solar cell with a solar cell with a"
+  },
+  {
+    "step": 8500,
+    "tokens_m": 208.9,
+    "val_loss": 3.8044,
+    "val_ppl": 44.9,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.084,
+      "loop_2": 0.143,
+      "loop_3": 0.21,
+      "polish": 2.722
+    },
+    "sample": " a solar panel that connects the solar panel to the solar panel. The solar panel is a small solar panel that provides so"
+  },
+  {
+    "step": 9000,
+    "tokens_m": 221.18,
+    "val_loss": 3.7727,
+    "val_ppl": 43.5,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.085,
+      "loop_2": 0.146,
+      "loop_3": 0.217,
+      "polish": 2.79
+    },
+    "sample": " the sun's rays and is an important component in the solar system. The sun's rays are not as visible as the sun itself. "
+  },
+  {
+    "step": 9500,
+    "tokens_m": 233.47,
+    "val_loss": 3.7717,
+    "val_ppl": 43.45,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.086,
+      "loop_2": 0.147,
+      "loop_3": 0.219,
+      "polish": 2.856
+    },
+    "sample": " a series of 1,000-degree solar cells. The solar system consists of 1,000-degree solar cells, and the"
+  },
+  {
+    "step": 10000,
+    "tokens_m": 245.76,
+    "val_loss": 3.7364,
+    "val_ppl": 41.95,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.086,
+      "loop_2": 0.149,
+      "loop_3": 0.222,
+      "polish": 2.919
+    },
+    "sample": " two phases: - Solar cell: the solar system consists of two phases. - Solar cell: the solar system consists of two phase"
+  },
+  {
+    "step": 10500,
+    "tokens_m": 258.05,
+    "val_loss": 3.7307,
+    "val_ppl": 41.71,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.086,
+      "loop_2": 0.15,
+      "loop_3": 0.225,
+      "polish": 2.983
+    },
+    "sample": " two layers: the solar system, the solar system, and the solar system. The solar system consists of two layers: the sola"
+  },
+  {
+    "step": 11000,
+    "tokens_m": 270.34,
+    "val_loss": 3.7115,
+    "val_ppl": 40.91,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.087,
+      "loop_2": 0.152,
+      "loop_3": 0.228,
+      "polish": 3.044
+    },
+    "sample": " three separate solar systems, the solar system is an open-ended solar system that is used to generate solar energy, and"
+  },
+  {
+    "step": 11500,
+    "tokens_m": 282.62,
+    "val_loss": 3.6977,
+    "val_ppl": 40.35,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.086,
+      "loop_2": 0.152,
+      "loop_3": 0.23,
+      "polish": 3.101
+    },
+    "sample": " two main components: - the energy source; - the energy source; - the energy source; - the energy source; - the energy"
+  },
+  {
+    "step": 12000,
+    "tokens_m": 294.91,
+    "val_loss": 3.6819,
+    "val_ppl": 39.72,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.086,
+      "loop_2": 0.153,
+      "loop_3": 0.233,
+      "polish": 3.157
+    },
+    "sample": " a set of large and small solar systems that are all in contact with the sun, and they are called the \u201csolar system.\u201d Th"
+  },
+  {
+    "step": 12500,
+    "tokens_m": 307.2,
+    "val_loss": 3.677,
+    "val_ppl": 39.53,
+    "rms": {
+      "prelude": 0.047,
+      "loop_1": 0.087,
+      "loop_2": 0.154,
+      "loop_3": 0.233,
+      "polish": 3.214
+    },
+    "sample": " two parts: the solar system, the solar system, and the solar system. The solar system is a single solar system, and the"
+  },
+  {
+    "step": 13000,
+    "tokens_m": 319.49,
+    "val_loss": 3.6557,
+    "val_ppl": 38.69,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.087,
+      "loop_2": 0.155,
+      "loop_3": 0.238,
+      "polish": 3.269
+    },
+    "sample": " two layers of solar cells, each containing one and a half units of the sun. The solar system consists of four layers, e"
+  },
+  {
+    "step": 13500,
+    "tokens_m": 331.78,
+    "val_loss": 3.6475,
+    "val_ppl": 38.38,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.087,
+      "loop_2": 0.155,
+      "loop_3": 0.238,
+      "polish": 3.319
+    },
+    "sample": " a battery powered and free, and the solar system is in use to make its own solar cells. It consists of a battery powere"
+  },
+  {
+    "step": 14000,
+    "tokens_m": 344.06,
+    "val_loss": 3.6437,
+    "val_ppl": 38.23,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.087,
+      "loop_2": 0.156,
+      "loop_3": 0.24,
+      "polish": 3.368
+    },
+    "sample": " two (1) A mass of liquid liquid, e.g. a water or gas, is formed by a O-oxide (water) formed"
+  },
+  {
+    "step": 14500,
+    "tokens_m": 356.35,
+    "val_loss": 3.6284,
+    "val_ppl": 37.65,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.087,
+      "loop_2": 0.158,
+      "loop_3": 0.244,
+      "polish": 3.414
+    },
+    "sample": " a single solar system and a few million people. The solar system is comprised of two different solar systems. One is co"
+  },
+  {
+    "step": 15000,
+    "tokens_m": 368.64,
+    "val_loss": 3.6065,
+    "val_ppl": 36.84,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.087,
+      "loop_2": 0.157,
+      "loop_3": 0.243,
+      "polish": 3.458
+    },
+    "sample": " two types of solar energy, and the solar system is a solar system. The solar system is composed of two types of solar e"
+  },
+  {
+    "step": 15500,
+    "tokens_m": 380.93,
+    "val_loss": 3.6058,
+    "val_ppl": 36.81,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.087,
+      "loop_2": 0.156,
+      "loop_3": 0.244,
+      "polish": 3.506
+    },
+    "sample": " a layer of high energy. It is composed of the energy generated from the sun and the sun, and the amount of energy produ"
+  },
+  {
+    "step": 16000,
+    "tokens_m": 393.22,
+    "val_loss": 3.5914,
+    "val_ppl": 36.29,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.087,
+      "loop_2": 0.157,
+      "loop_3": 0.244,
+      "polish": 3.548
+    },
+    "sample": " three components: the solar wind and the solar wind. The solar wind is a small, powerful solar wind. The solar wind is "
+  },
+  {
+    "step": 16500,
+    "tokens_m": 405.5,
+    "val_loss": 3.5905,
+    "val_ppl": 36.25,
+    "rms": {
+      "prelude": 0.046,
+      "loop_1": 0.086,
+      "loop_2": 0.157,
+      "loop_3": 0.246,
+      "polish": 3.593
+    },
+    "sample": " a series of telescopes, and all the solar panels are positioned on the same axis. The sun is a constant, and its mass i"
+  },
+  {
+    "step": 17000,
+    "tokens_m": 417.79,
+    "val_loss": 3.5794,
+    "val_ppl": 35.85,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.086,
+      "loop_2": 0.156,
+      "loop_3": 0.244,
+      "polish": 3.634
+    },
+    "sample": " two parts: a liquid water reservoir, and a water reservoir. The liquid water reservoir is the building of a pipeline an"
+  },
+  {
+    "step": 17500,
+    "tokens_m": 430.08,
+    "val_loss": 3.5688,
+    "val_ppl": 35.47,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.086,
+      "loop_2": 0.157,
+      "loop_3": 0.248,
+      "polish": 3.677
+    },
+    "sample": " two antennae, one of which is connected to the ground-based satellites. The solar system is a very powerful electromagn"
+  },
+  {
+    "step": 18000,
+    "tokens_m": 442.37,
+    "val_loss": 3.574,
+    "val_ppl": 35.66,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.085,
+      "loop_2": 0.156,
+      "loop_3": 0.247,
+      "polish": 3.719
+    },
+    "sample": " two systems that operate in the same way, which means that each solar system is connected to the other. The system is k"
+  },
+  {
+    "step": 18500,
+    "tokens_m": 454.66,
+    "val_loss": 3.5512,
+    "val_ppl": 34.86,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.086,
+      "loop_2": 0.156,
+      "loop_3": 0.246,
+      "polish": 3.755
+    },
+    "sample": " a solar array which is surrounded by a sun-like cloud, which is located in the center of the solar system. The solar sy"
+  },
+  {
+    "step": 19000,
+    "tokens_m": 466.94,
+    "val_loss": 3.5615,
+    "val_ppl": 35.22,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.085,
+      "loop_2": 0.156,
+      "loop_3": 0.248,
+      "polish": 3.793
+    },
+    "sample": " two main main components: the solar wind, the solar wind, and the solar wind. The solar wind is a solar wind that is a "
+  },
+  {
+    "step": 19500,
+    "tokens_m": 479.23,
+    "val_loss": 3.5385,
+    "val_ppl": 34.42,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.085,
+      "loop_2": 0.154,
+      "loop_3": 0.245,
+      "polish": 3.829
+    },
+    "sample": " a solar system, with a solar system installed at the bottom of the solar system, and a solar system installed at the to"
+  },
+  {
+    "step": 20000,
+    "tokens_m": 491.52,
+    "val_loss": 3.5392,
+    "val_ppl": 34.44,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.085,
+      "loop_2": 0.155,
+      "loop_3": 0.247,
+      "polish": 3.868
+    },
+    "sample": " a magnet, an electric coil, a magnetic field, and a magnet. The sun is the size of a star, and the solar system is a gr"
+  },
+  {
+    "step": 20500,
+    "tokens_m": 503.81,
+    "val_loss": 3.5235,
+    "val_ppl": 33.9,
+    "rms": {
+      "prelude": 0.045,
+      "loop_1": 0.084,
+      "loop_2": 0.153,
+      "loop_3": 0.246,
+      "polish": 3.901
+    },
+    "sample": " two parts: the Earth and the Earth. The Sun, the Earth and the Earth are the parts of the Earth. The Earth and the Eart"
+  },
+  {
+    "step": 21000,
+    "tokens_m": 516.1,
+    "val_loss": 3.521,
+    "val_ppl": 33.82,
+    "rms": {
+      "prelude": 0.044,
+      "loop_1": 0.084,
+      "loop_2": 0.154,
+      "loop_3": 0.247,
+      "polish": 3.935
+    },
+    "sample": " two main components: the solar wind and the solar wind. The solar wind is a passive solar wind that is the only electro"
+  },
+  {
+    "step": 21500,
+    "tokens_m": 528.38,
+    "val_loss": 3.5098,
+    "val_ppl": 33.44,
+    "rms": {
+      "prelude": 0.044,
+      "loop_1": 0.083,
+      "loop_2": 0.152,
+      "loop_3": 0.244,
+      "polish": 3.967
+    },
+    "sample": " the solar system and the Earth. Solar systems are divided into two classes, the solar system and the solar system. The "
+  },
+  {
+    "step": 22000,
+    "tokens_m": 540.67,
+    "val_loss": 3.5156,
+    "val_ppl": 33.64,
+    "rms": {
+      "prelude": 0.044,
+      "loop_1": 0.083,
+      "loop_2": 0.151,
+      "loop_3": 0.243,
+      "polish": 4.002
+    },
+    "sample": " 104 solar panels, each with its own solar panels. The solar panels are installed in a large 100-degree window. The sola"
+  },
+  {
+    "step": 22500,
+    "tokens_m": 552.96,
+    "val_loss": 3.4993,
+    "val_ppl": 33.09,
+    "rms": {
+      "prelude": 0.044,
+      "loop_1": 0.082,
+      "loop_2": 0.15,
+      "loop_3": 0.243,
+      "polish": 4.032
+    },
+    "sample": " a series of nocturnal planets. These are the 1977 Earths, 1980, 1986,"
+  },
+  {
+    "step": 23000,
+    "tokens_m": 565.25,
+    "val_loss": 3.4986,
+    "val_ppl": 33.07,
+    "rms": {
+      "prelude": 0.044,
+      "loop_1": 0.082,
+      "loop_2": 0.15,
+      "loop_3": 0.242,
+      "polish": 4.063
+    },
+    "sample": " a solar system, each containing the following elements: - An amount of solar energy (usually solar radiation) that is t"
+  },
+  {
+    "step": 23500,
+    "tokens_m": 577.54,
+    "val_loss": 3.4874,
+    "val_ppl": 32.7,
+    "rms": {
+      "prelude": 0.044,
+      "loop_1": 0.081,
+      "loop_2": 0.148,
+      "loop_3": 0.24,
+      "polish": 4.094
+    },
+    "sample": " two parts. One is a solar system, and the other is a solar system. The other is a solar system. The other is a solar sy"
+  },
+  {
+    "step": 24000,
+    "tokens_m": 589.82,
+    "val_loss": 3.4863,
+    "val_ppl": 32.67,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.081,
+      "loop_2": 0.148,
+      "loop_3": 0.241,
+      "polish": 4.119
+    },
+    "sample": " a set of components called the solar surface, which is located in the solar system. The solar system is the solar syste"
+  },
+  {
+    "step": 24500,
+    "tokens_m": 602.11,
+    "val_loss": 3.4836,
+    "val_ppl": 32.58,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.08,
+      "loop_2": 0.147,
+      "loop_3": 0.239,
+      "polish": 4.148
+    },
+    "sample": " the solar wind and its solar wind. The solar wind is composed of the solar wind's solar wind, and its solar wind, which"
+  },
+  {
+    "step": 25000,
+    "tokens_m": 614.4,
+    "val_loss": 3.477,
+    "val_ppl": 32.36,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.08,
+      "loop_2": 0.147,
+      "loop_3": 0.24,
+      "polish": 4.176
+    },
+    "sample": " 100 planets, each with a gravity of 220 kg. The planets are about 80% smaller than the Sun. "
+  },
+  {
+    "step": 25500,
+    "tokens_m": 626.69,
+    "val_loss": 3.4713,
+    "val_ppl": 32.18,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.079,
+      "loop_2": 0.144,
+      "loop_3": 0.237,
+      "polish": 4.202
+    },
+    "sample": " a suborbital cell that is located in the center of the solar system. The suborbital cell contains a solid layer of wate"
+  },
+  {
+    "step": 26000,
+    "tokens_m": 638.98,
+    "val_loss": 3.4677,
+    "val_ppl": 32.06,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.079,
+      "loop_2": 0.144,
+      "loop_3": 0.238,
+      "polish": 4.227
+    },
+    "sample": " the two components of the Solar System, and contains the energy of the sun and solar wind. The Solar System is made up "
+  },
+  {
+    "step": 26500,
+    "tokens_m": 651.26,
+    "val_loss": 3.4672,
+    "val_ppl": 32.05,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.078,
+      "loop_2": 0.144,
+      "loop_3": 0.236,
+      "polish": 4.252
+    },
+    "sample": " two different kinds of planets: one is the solar system, and the other is the sun. The sun, which is the most abundant,"
+  },
+  {
+    "step": 27000,
+    "tokens_m": 663.55,
+    "val_loss": 3.4569,
+    "val_ppl": 31.72,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.078,
+      "loop_2": 0.142,
+      "loop_3": 0.235,
+      "polish": 4.275
+    },
+    "sample": " a dark ring and a dark ring. It is the first of many planets in the solar system. The inner solar system is about 6,00"
+  },
+  {
+    "step": 27500,
+    "tokens_m": 675.84,
+    "val_loss": 3.4523,
+    "val_ppl": 31.57,
+    "rms": {
+      "prelude": 0.043,
+      "loop_1": 0.077,
+      "loop_2": 0.141,
+      "loop_3": 0.234,
+      "polish": 4.297
+    },
+    "sample": " several types of polar molecules, arranged in a series of interplanetary spaces. Each solar system contains an ecosyste"
+  },
+  {
+    "step": 28000,
+    "tokens_m": 688.13,
+    "val_loss": 3.4482,
+    "val_ppl": 31.44,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.077,
+      "loop_2": 0.14,
+      "loop_3": 0.233,
+      "polish": 4.319
+    },
+    "sample": " two solar systems: one from the Sun and one from the Sun. The solar system has three interconnected solar systems: the "
+  },
+  {
+    "step": 28500,
+    "tokens_m": 700.42,
+    "val_loss": 3.4503,
+    "val_ppl": 31.51,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.077,
+      "loop_2": 0.139,
+      "loop_3": 0.232,
+      "polish": 4.337
+    },
+    "sample": " 10-12 solar cells and is very simple to understand. The solar system consists of about 400 solar cells. The solar syste"
+  },
+  {
+    "step": 29000,
+    "tokens_m": 712.7,
+    "val_loss": 3.4399,
+    "val_ppl": 31.19,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.076,
+      "loop_2": 0.138,
+      "loop_3": 0.23,
+      "polish": 4.358
+    },
+    "sample": " the solar wind, the solar wind, and the solar wind. The solar wind and the solar wind can be distinguished from other t"
+  },
+  {
+    "step": 29500,
+    "tokens_m": 724.99,
+    "val_loss": 3.444,
+    "val_ppl": 31.31,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.076,
+      "loop_2": 0.138,
+      "loop_3": 0.229,
+      "polish": 4.376
+    },
+    "sample": " three main components: the solar system, the sun, and the solar wind. The solar wind is a great source of energy, but i"
+  },
+  {
+    "step": 30000,
+    "tokens_m": 737.28,
+    "val_loss": 3.4282,
+    "val_ppl": 30.82,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.075,
+      "loop_2": 0.137,
+      "loop_3": 0.228,
+      "polish": 4.396
+    },
+    "sample": " 12 moons, which are called the Eons. The Eons are the 1st, 2nd, and 3rdrds"
+  },
+  {
+    "step": 30500,
+    "tokens_m": 749.57,
+    "val_loss": 3.4332,
+    "val_ppl": 30.98,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.075,
+      "loop_2": 0.137,
+      "loop_3": 0.228,
+      "polish": 4.414
+    },
+    "sample": " the solar wind, solar wind, and the atmosphere. The solar wind is a combination of many different components, including"
+  },
+  {
+    "step": 31000,
+    "tokens_m": 761.86,
+    "val_loss": 3.424,
+    "val_ppl": 30.69,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.075,
+      "loop_2": 0.135,
+      "loop_3": 0.227,
+      "polish": 4.43
+    },
+    "sample": " two main elements: - Solar System is the outer layer of the solar system. - Solar System is the inner layer of the sola"
+  },
+  {
+    "step": 31500,
+    "tokens_m": 774.14,
+    "val_loss": 3.4256,
+    "val_ppl": 30.74,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.074,
+      "loop_2": 0.135,
+      "loop_3": 0.226,
+      "polish": 4.447
+    },
+    "sample": " a few million planets orbiting the sun, which is a very large amount of material. This material has been said to be a v"
+  },
+  {
+    "step": 32000,
+    "tokens_m": 786.43,
+    "val_loss": 3.4163,
+    "val_ppl": 30.46,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.074,
+      "loop_2": 0.134,
+      "loop_3": 0.225,
+      "polish": 4.462
+    },
+    "sample": " four parts. Each is comprised of a set of all the elements, and the sun, moon and planets. The solar system is surround"
+  },
+  {
+    "step": 32500,
+    "tokens_m": 798.72,
+    "val_loss": 3.4205,
+    "val_ppl": 30.58,
+    "rms": {
+      "prelude": 0.042,
+      "loop_1": 0.074,
+      "loop_2": 0.133,
+      "loop_3": 0.223,
+      "polish": 4.476
+    },
+    "sample": " two layers, one at the top of the Earth, and the two at the same time. The two layers are separated by a single layer, "
+  },
+  {
+    "step": 33000,
+    "tokens_m": 811.01,
+    "val_loss": 3.4122,
+    "val_ppl": 30.33,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.073,
+      "loop_2": 0.132,
+      "loop_3": 0.222,
+      "polish": 4.488
+    },
+    "sample": " a 100-megawatt solar system, with a surface area of 10000 m3 and a surface area of "
+  },
+  {
+    "step": 33500,
+    "tokens_m": 823.3,
+    "val_loss": 3.4122,
+    "val_ppl": 30.33,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.073,
+      "loop_2": 0.132,
+      "loop_3": 0.222,
+      "polish": 4.502
+    },
+    "sample": " 400 million planets, and the planets have been thought to be close to Earth. In 2009, the NASA\u2019s Mars"
+  },
+  {
+    "step": 34000,
+    "tokens_m": 835.58,
+    "val_loss": 3.4062,
+    "val_ppl": 30.15,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.072,
+      "loop_2": 0.13,
+      "loop_3": 0.22,
+      "polish": 4.515
+    },
+    "sample": " about 2.5 billion stars and is a member of the group of five stars that form the Sun. The sun is a very powerful source"
+  },
+  {
+    "step": 34500,
+    "tokens_m": 847.87,
+    "val_loss": 3.4049,
+    "val_ppl": 30.11,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.072,
+      "loop_2": 0.13,
+      "loop_3": 0.221,
+      "polish": 4.528
+    },
+    "sample": " three main types. The first one is the solar system. The second one is the solar system. The second is the solar system"
+  },
+  {
+    "step": 35000,
+    "tokens_m": 860.16,
+    "val_loss": 3.4032,
+    "val_ppl": 30.06,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.072,
+      "loop_2": 0.13,
+      "loop_3": 0.22,
+      "polish": 4.538
+    },
+    "sample": " two planets orbiting a planet in a circle. The solar system is located on the west, and the solar system is located in "
+  },
+  {
+    "step": 35500,
+    "tokens_m": 872.45,
+    "val_loss": 3.4027,
+    "val_ppl": 30.05,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.071,
+      "loop_2": 0.129,
+      "loop_3": 0.219,
+      "polish": 4.55
+    },
+    "sample": " two separate parts. The first, the solar system, is a three-dimensional, three-dimensional sphere. This is the first pa"
+  },
+  {
+    "step": 36000,
+    "tokens_m": 884.74,
+    "val_loss": 3.4045,
+    "val_ppl": 30.1,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.071,
+      "loop_2": 0.128,
+      "loop_3": 0.218,
+      "polish": 4.558
+    },
+    "sample": " a system of three branches, the largest being the Sun, with the largest being the Sun, the largest being the Moon. The "
+  },
+  {
+    "step": 36500,
+    "tokens_m": 897.02,
+    "val_loss": 3.3978,
+    "val_ppl": 29.9,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.071,
+      "loop_2": 0.127,
+      "loop_3": 0.218,
+      "polish": 4.571
+    },
+    "sample": " 3,500 of the most complex systems in the universe. The energy of the sun is 10 times that of the sun, which is"
+  },
+  {
+    "step": 37000,
+    "tokens_m": 909.31,
+    "val_loss": 3.4007,
+    "val_ppl": 29.98,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.07,
+      "loop_2": 0.127,
+      "loop_3": 0.217,
+      "polish": 4.579
+    },
+    "sample": " three main components: the solar wind, the solar wind, and the solar wind. The solar wind is a single, two-dimensional "
+  },
+  {
+    "step": 37500,
+    "tokens_m": 921.6,
+    "val_loss": 3.3948,
+    "val_ppl": 29.81,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.07,
+      "loop_2": 0.126,
+      "loop_3": 0.216,
+      "polish": 4.588
+    },
+    "sample": " a single cell and a triplet. Each cell contains 339 cells. The inner cell contains about 300 cells. The"
+  },
+  {
+    "step": 38000,
+    "tokens_m": 933.89,
+    "val_loss": 3.3977,
+    "val_ppl": 29.89,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.07,
+      "loop_2": 0.126,
+      "loop_3": 0.216,
+      "polish": 4.598
+    },
+    "sample": " two layers: the outer layer and the inner layer. The inner layer contains three layers: the outer layer, the outer laye"
+  },
+  {
+    "step": 38500,
+    "tokens_m": 946.18,
+    "val_loss": 3.3907,
+    "val_ppl": 29.69,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.07,
+      "loop_2": 0.125,
+      "loop_3": 0.215,
+      "polish": 4.606
+    },
+    "sample": " a series of interconnected systems that are connected by a network of interconnected systems. The system consists of a "
+  },
+  {
+    "step": 39000,
+    "tokens_m": 958.46,
+    "val_loss": 3.394,
+    "val_ppl": 29.78,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.069,
+      "loop_2": 0.125,
+      "loop_3": 0.215,
+      "polish": 4.615
+    },
+    "sample": " the solar wind and the sun. It is the largest solar system in the universe and the largest solar system in the solar sy"
+  },
+  {
+    "step": 39500,
+    "tokens_m": 970.75,
+    "val_loss": 3.3892,
+    "val_ppl": 29.64,
+    "rms": {
+      "prelude": 0.04,
+      "loop_1": 0.069,
+      "loop_2": 0.124,
+      "loop_3": 0.213,
+      "polish": 4.621
+    },
+    "sample": " 4 stars, and is the third most common planet in the Solar System. The solar system is composed of three major planets: "
+  },
+  {
+    "step": 40000,
+    "tokens_m": 983.04,
+    "val_loss": 3.3918,
+    "val_ppl": 29.72,
+    "rms": {
+      "prelude": 0.041,
+      "loop_1": 0.069,
+      "loop_2": 0.124,
+      "loop_3": 0.214,
+      "polish": 4.632
+    },
+    "sample": " two separate types of stars: the stars are smaller than stars, and the planets are small, but the planets are smaller t"
+  },
+  {
+    "step": 40500,
+    "tokens_m": 995.33,
+    "val_loss": 3.3874,
+    "val_ppl": 29.59,
+    "rms": {
+      "prelude": 0.04,
+      "loop_1": 0.069,
+      "loop_2": 0.124,
+      "loop_3": 0.213,
+      "polish": 4.639
+    },
+    "sample": " three parts: the moons of the solar system, the outer solar system, and the moons of the solar system. The moons of the"
+  },
+  {
+    "step": 40690,
+    "tokens_m": 1000.0,
+    "val_loss": 3.3872,
+    "val_ppl": 29.58,
+    "rms": {
+      "prelude": 0.04,
+      "loop_1": 0.069,
+      "loop_2": 0.124,
+      "loop_3": 0.212,
+      "polish": 4.641
+    },
+    "sample": " a few different parts: The Sun, the Sun and the Moon are all in one way or another, and are in the same system. The Sun"
+  }
+]

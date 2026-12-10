@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Large model checkpoints (host on Hugging Face Hub / Google Drive, not GitHub)
+weights/*.pt
+weights/*.bin
+weights/*.safetensors
+!weights/loras/
+weights/loras/*.pt
+
+# Local OS / editor clutter
+.DS_Store
+Thumbs.db
+.venv/
+venv/
+.env
