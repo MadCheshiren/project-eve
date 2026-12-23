@@ -9,8 +9,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
-from .config import EveConfig
+from .config import EveConfig, eve_40m_config
 from .kda_cpu import PurePyTorchKimiDeltaAttention
+from .safetensors_io import load_safetensors_state
 
 try:
     from fla.layers import KimiDeltaAttention as _FLAKimiDeltaAttention
@@ -271,11 +272,13 @@ class EveForCausalLM(nn.Module):
         top_p: float = 0.9,
         repetition_penalty: float = 1.10,
         stop_ids: set[int] | None = None,
+        grammar_masker=None,
     ) -> list[list[int]]:
         """Generates `num_samples` continuations in parallel.
 
         Automatically uses O(1)-per-token stateful recurrent & KV caching when running on
-        the pure-PyTorch CPU KDA backend (~15x faster on CPU!).
+        the pure-PyTorch CPU KDA backend (~15x faster on CPU!). Optional `grammar_masker`
+        enforces Cachalot v0.4.0 `--profile tiny` syntax at decode time.
         """
         was_training = self.training
         self.eval()
@@ -289,6 +292,7 @@ class EveForCausalLM(nn.Module):
         finished = torch.zeros(num_samples, dtype=torch.bool, device=device)
         use_step_cache = self.supports_stateful_cache() and (prompt_len + max_new_tokens <= self.cfg.max_seq_len)
         cache = None
+        dfa_states = [grammar_masker.initial_state() for _ in range(num_samples)] if grammar_masker is not None else None
 
         try:
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
@@ -305,6 +309,9 @@ class EveForCausalLM(nn.Module):
                     if repetition_penalty > 1.0 and ids.shape[1] > prompt_len:
                         logits = _apply_rep_penalty(logits, ids[:, prompt_len:], repetition_penalty)
 
+                    if grammar_masker is not None and dfa_states is not None:
+                        logits = grammar_masker.mask_logits(logits, dfa_states)
+
                     if temperature <= 0.0:
                         next_id = logits.argmax(dim=-1, keepdim=True)
                     else:
@@ -316,6 +323,12 @@ class EveForCausalLM(nn.Module):
                         next_id = sorted_idx.gather(-1, torch.multinomial(sorted_probs, 1))
 
                     next_id = torch.where(finished.unsqueeze(1), torch.full_like(next_id, eos_fill), next_id)
+                    if grammar_masker is not None and dfa_states is not None:
+                        for b in range(num_samples):
+                            if not bool(finished[b]):
+                                nxt_st = grammar_masker.advance(dfa_states[b], int(next_id[b, 0].item()))
+                                if nxt_st is not None:
+                                    dfa_states[b] = nxt_st
                     ids = torch.cat([ids, next_id], dim=1)
 
                     for sid in stop_ids:
@@ -363,13 +376,27 @@ def load_eve_checkpoint(
     backend: str = "cpu",
     dtype: torch.dtype | None = None,
 ) -> tuple[EveForCausalLM, EveConfig, dict]:
-    """Loads a saved Eve-40M checkpoint (`strict=True`) onto CPU or CUDA."""
-    ckpt = torch.load(path, map_location="cpu", weights_only=False)
-    cfg_dict = dict(ckpt["cfg"])
-    cfg_dict["use_grad_ckpt"] = False
-    cfg = EveConfig(**cfg_dict)
+    """Loads a saved Eve checkpoint (`.safetensors` preferred, legacy `.pt` supported) with `strict=True`."""
+    if path.endswith(".safetensors"):
+        import json as _json
+
+        state_dict, meta = load_safetensors_state(path)
+        if "cfg_json" in meta:
+            cfg_dict = dict(_json.loads(meta["cfg_json"]))
+            cfg_dict["use_grad_ckpt"] = False
+            cfg = EveConfig(**cfg_dict)
+        else:
+            cfg = eve_40m_config(use_grad_ckpt=False)
+        ckpt = {"cfg": cfg.__dict__, "meta": meta, "format": "safetensors"}
+    else:
+        ckpt = torch.load(path, map_location="cpu", weights_only=False)
+        cfg_dict = dict(ckpt["cfg"])
+        cfg_dict["use_grad_ckpt"] = False
+        cfg = EveConfig(**cfg_dict)
+        state_dict = ckpt["model"]
+
     model = EveForCausalLM(cfg, backend=backend)
-    model.load_state_dict(ckpt["model"], strict=True)
+    model.load_state_dict(state_dict, strict=True)
     if dtype is not None:
         model = model.to(dtype=dtype)
     elif device == "cpu":

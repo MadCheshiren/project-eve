@@ -1,13 +1,16 @@
 """Verifies that `eve_slm`'s pure-PyTorch KDA + GQA parameter schema matches saved Eve-40M checkpoints 1:1.
 
-Runs using only Python stdlib (`zipfile` + `pickletools`) so checkpoint compatibility can be
-audited even in lightweight environments without PyTorch installed.
+Runs using only Python stdlib (`safetensors_io.read_safetensors_header`, plus legacy `.pt`
+fallback) so checkpoint compatibility can be audited without PyTorch installed.
 """
 
+import json
 import os
 import pickletools
 import unittest
 import zipfile
+
+from eve_slm.safetensors_io import read_safetensors_header
 
 
 EXPECTED_KDA_SUFFIXES = {
@@ -40,29 +43,43 @@ EXPECTED_GQA_SUFFIXES = {
 }
 
 
-def extract_pickle_strings(pt_path: str) -> set[str]:
-    with zipfile.ZipFile(pt_path, "r") as z:
+def extract_checkpoint_keys(path: str) -> tuple[set[str], dict]:
+    if path.endswith(".safetensors"):
+        header, meta, _ = read_safetensors_header(path)
+        return set(header.keys()), meta
+    with zipfile.ZipFile(path, "r") as z:
         pkl_name = [n for n in z.namelist() if n.endswith("data.pkl")][0]
         data = z.read(pkl_name)
-    return {
+    keys = {
         arg
         for op, arg, _ in pickletools.genops(data)
         if op.name in ("SHORT_BINUNICODE", "BINUNICODE", "SHORT_BINSTRING", "BINSTRING") and isinstance(arg, str)
     }
+    return keys, {}
 
 
 class TestCheckpointSchema(unittest.TestCase):
     def setUp(self):
         self.root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-        self.ckpt = os.path.join(self.root, "weights", "eve40m_chat_sft.pt")
-        self.lora = os.path.join(self.root, "weights", "loras", "cachalot_extractor.pt")
+        st_ckpt = os.path.join(self.root, "weights", "eve40m_chat_sft.safetensors")
+        pt_ckpt = os.path.join(self.root, "weights", "eve40m_chat_sft.pt")
+        self.ckpt = st_ckpt if os.path.exists(st_ckpt) else pt_ckpt
+
+        st_lora = os.path.join(self.root, "weights", "loras", "cachalot_extractor.safetensors")
+        pt_lora = os.path.join(self.root, "weights", "loras", "cachalot_extractor.pt")
+        self.lora = st_lora if os.path.exists(st_lora) else pt_lora
 
     def test_base_checkpoint_keys_match_pure_pytorch_kda_and_gqa(self):
         if not os.path.exists(self.ckpt):
             self.skipTest(f"Checkpoint not staged locally at {self.ckpt}")
-        keys = extract_pickle_strings(self.ckpt)
+        keys, meta = extract_checkpoint_keys(self.ckpt)
         self.assertIn("embed.weight", keys)
         self.assertIn("final_norm.weight", keys)
+        if self.ckpt.endswith(".safetensors"):
+            self.assertIn("cfg_json", meta)
+            cfg = json.loads(meta["cfg_json"])
+            self.assertEqual(cfg["hidden_size"], 384)
+            self.assertEqual(cfg["num_loops"], 3)
 
         # Prelude + 9 core KDA blocks
         kda_prefixes = ["prelude.mixer."] + [f"core.{i}.mixer." for i in range(12) if (i + 1) % 4 != 0]
@@ -79,7 +96,10 @@ class TestCheckpointSchema(unittest.TestCase):
     def test_lora_cartridge_targets_only_four_gqa_layers(self):
         if not os.path.exists(self.lora):
             self.skipTest(f"LoRA cartridge not staged locally at {self.lora}")
-        keys = extract_pickle_strings(self.lora)
+        keys, meta = extract_checkpoint_keys(self.lora)
+        if self.lora.endswith(".safetensors"):
+            self.assertIn("meta_json", meta)
+            self.assertEqual(json.loads(meta["meta_json"])["rank"], 16)
         lora_keys = {k for k in keys if k.endswith((".lora_A", ".lora_B"))}
         expected = {
             f"{blk}.mixer.{proj}.{ab}"

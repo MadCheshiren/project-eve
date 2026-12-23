@@ -14,9 +14,9 @@ from .model import load_eve_checkpoint
 
 def main():
     parser = argparse.ArgumentParser(description="Run Project Eve-40M inference on CPU or CUDA.")
-    parser.add_argument("--ckpt", required=True, help="Path to eve40m_chat_sft.pt")
+    parser.add_argument("--ckpt", required=True, help="Path to eve40m_chat_sft.safetensors (or legacy .pt)")
     parser.add_argument("--tokenizer", required=True, help="Path to eve_tier1b_32768.json")
-    parser.add_argument("--lora", default=None, help="Optional path to a 330 KB GQA LoRA .pt cartridge")
+    parser.add_argument("--lora", default=None, help="Optional path to a ~331 KB GQA LoRA .safetensors cartridge")
     parser.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     parser.add_argument("--prompt", required=True, help="User prompt")
     parser.add_argument("--cachalot", action="store_true", help="Include Cachalot v0.4.0 tiny system prompt")

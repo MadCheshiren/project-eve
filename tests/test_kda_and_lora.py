@@ -41,8 +41,10 @@ class TestPurePyTorchKDAAndLoRA(unittest.TestCase):
         from eve_slm.model import load_eve_checkpoint
 
         root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-        ckpt = os.path.join(root, "weights", "eve40m_chat_sft.pt")
-        lora_p = os.path.join(root, "weights", "loras", "cachalot_extractor.pt")
+        st_ckpt = os.path.join(root, "weights", "eve40m_chat_sft.safetensors")
+        ckpt = st_ckpt if os.path.exists(st_ckpt) else os.path.join(root, "weights", "eve40m_chat_sft.pt")
+        st_lora = os.path.join(root, "weights", "loras", "cachalot_extractor.safetensors")
+        lora_p = st_lora if os.path.exists(st_lora) else os.path.join(root, "weights", "loras", "cachalot_extractor.pt")
         if not (os.path.exists(ckpt) and os.path.exists(lora_p)):
             self.skipTest("Real Eve-40M checkpoint or LoRA not staged locally.")
 

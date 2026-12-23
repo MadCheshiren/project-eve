@@ -7,6 +7,7 @@ physical KDA linear layers, FFNs, and embeddings frozen.
 
 from __future__ import annotations
 
+import json
 import math
 import time
 import torch
@@ -14,6 +15,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .model import EveForCausalLM, GatedGQA
+from .safetensors_io import load_safetensors_state
 
 LORA_TARGET_PROJS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
@@ -109,16 +111,24 @@ class EveLoRASwarmManager:
                 mod.lora_B[aname].requires_grad = req
 
     def load_adapter(self, path: str, name_override: str | None = None) -> str:
-        payload = torch.load(path, map_location="cpu", weights_only=False)
-        name = name_override or payload["name"]
-        meta = payload["meta"]
+        """Loads a GQA LoRA cartridge (`.safetensors` preferred, legacy `.pt` supported)."""
+        if path.endswith(".safetensors"):
+            weights, st_meta = load_safetensors_state(path)
+            name = name_override or st_meta.get("name") or "adapter"
+            meta = json.loads(st_meta["meta_json"]) if "meta_json" in st_meta else {"rank": 16, "alpha": 32.0}
+        else:
+            payload = torch.load(path, map_location="cpu", weights_only=False)
+            name = name_override or payload["name"]
+            meta = payload["meta"]
+            weights = payload["weights"]
+
         self.add_adapter(name, rank=meta["rank"], alpha=meta["alpha"], dropout=0.0)
         self.adapter_meta[name] = meta
         device = next(self.model.parameters()).device
         with torch.no_grad():
             for key, mod in self.wrapped.items():
-                mod.lora_A[name].copy_(payload["weights"][f"{key}.lora_A"].to(device=device, dtype=torch.float32))
-                mod.lora_B[name].copy_(payload["weights"][f"{key}.lora_B"].to(device=device, dtype=torch.float32))
+                mod.lora_A[name].copy_(weights[f"{key}.lora_A"].to(device=device, dtype=torch.float32))
+                mod.lora_B[name].copy_(weights[f"{key}.lora_B"].to(device=device, dtype=torch.float32))
         return name
 
 
