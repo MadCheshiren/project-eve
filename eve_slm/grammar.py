@@ -105,6 +105,9 @@ def _step_char(st: DFAState, ch: str) -> DFAState | None:
             6: DFAState("STR_TEXT", "", 0),
             7: DFAState("STR_SUMMARY", "", 0),
             8: DFAState("STR_WHY", "", 0),
+            9: DFAState("POST_KEY_FIELD", "", 0),
+            10: DFAState("STR_SUMMARY_PRE", "", 0),
+            11: DFAState("STR_TEXT_AFTER_SUM", "", 0),
         }
         return next_phases[st.extra]
 
@@ -135,13 +138,25 @@ def _step_char(st: DFAState, ch: str) -> DFAState | None:
     if p == "STR_KEY":
         if ch == '"':
             if 3 <= len(st.buf) <= 128 and CACHALOT_KEY_RE.match(st.buf):
-                return DFAState("LIT", ',"text":"', 6)
+                return DFAState("LIT", ',"', 9)
             return None
         if ch not in _KEY_CHAR_SET:
             return None
         nb = st.buf + ch
         if _is_valid_key_prefix(nb):
             return DFAState("STR_KEY", nb, 0)
+        return None
+
+    if p == "POST_KEY_FIELD":
+        # After `,"key":"...", "` allow either `text":"` or `summary":"` (requiring `text` afterward)
+        nb = st.buf + ch
+        targets = ('text":"', 'summary":"')
+        if nb == 'text":"':
+            return DFAState("STR_TEXT", "", 0)
+        if nb == 'summary":"':
+            return DFAState("STR_SUMMARY_PRE", "", 0)
+        if any(t.startswith(nb) for t in targets):
+            return DFAState("POST_KEY_FIELD", nb, 0)
         return None
 
     if p == "BUDGET":
@@ -189,13 +204,15 @@ def _step_char(st: DFAState, ch: str) -> DFAState | None:
             return DFAState("OPT_KEY", nb, 0)
         return None
 
-    if p in ("STR_Q", "STR_TEXT", "STR_SUMMARY", "STR_WHY"):
+    if p in ("STR_Q", "STR_TEXT", "STR_TEXT_AFTER_SUM", "STR_SUMMARY", "STR_SUMMARY_PRE", "STR_WHY"):
         # buf tracks escape state: "" = normal, "\\" = saw backslash
         # extra tracks decoded character length so far
         limits = {
             "STR_Q": (1, 200, DFAState("AFTER_Q")),
             "STR_TEXT": (20, 2500, DFAState("AFTER_TEXT")),
+            "STR_TEXT_AFTER_SUM": (20, 2500, DFAState("AFTER_SUMMARY")),
             "STR_SUMMARY": (4, 180, DFAState("AFTER_SUMMARY")),
+            "STR_SUMMARY_PRE": (4, 180, DFAState("LIT", ',"text":"', 11)),
             "STR_WHY": (3, 300, DFAState("LIT", "}", 1)),
         }
         min_len, max_len, next_st = limits[p]
@@ -363,6 +380,16 @@ class CachalotTinyGrammarMasker:
                         out.append(tid)
             return out
 
+        if p == "POST_KEY_FIELD":
+            targets = ('text":"', 'summary":"')
+            first_chars = {t[len(state.buf)] for t in targets if t.startswith(state.buf) and len(t) > len(state.buf)}
+            out = []
+            for ch in first_chars:
+                for tid in self.by_first_char.get(ch, []):
+                    if _advance_text(state, self.id_to_text[tid]) is not None:
+                        out.append(tid)
+            return out
+
         if p == "STR_KEY":
             out = [tid for tid in self.key_char_ids if _advance_text(state, self.id_to_text[tid]) is not None]
             for tid in self.key_close_ids:
@@ -377,8 +404,15 @@ class CachalotTinyGrammarMasker:
                     out.append(tid)
             return out
 
-        if p in ("STR_Q", "STR_TEXT", "STR_SUMMARY", "STR_WHY"):
-            limits = {"STR_Q": 200, "STR_TEXT": 2500, "STR_SUMMARY": 180, "STR_WHY": 300}
+        if p in ("STR_Q", "STR_TEXT", "STR_TEXT_AFTER_SUM", "STR_SUMMARY", "STR_SUMMARY_PRE", "STR_WHY"):
+            limits = {
+                "STR_Q": 200,
+                "STR_TEXT": 2500,
+                "STR_TEXT_AFTER_SUM": 2500,
+                "STR_SUMMARY": 180,
+                "STR_SUMMARY_PRE": 180,
+                "STR_WHY": 300,
+            }
             max_len = limits[p]
             rem = max_len - state.extra
             if state.buf == "\\":

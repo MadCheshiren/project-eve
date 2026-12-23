@@ -42,6 +42,18 @@ class TestCachalotGrammarMasker(unittest.TestCase):
             '"text":"Keep SQLite WAL pool bounded to 4 readers to avoid lock spikes.",'
             '"summary":"Bound SQLite WAL pool to 4 readers","why":"Prevents lock spikes"}'
         )
+        # Eve-40M natural SFT order: summary before text (and optional why after text)
+        self._check_string_accepted(
+            '{"action":"mem_propose","kind":"decision","key":"decision.ws.heartbeat",'
+            '"summary":"Send a WebSocket ping every 25 seconds.",'
+            '"text":"Send a WebSocket ping every 25 seconds so idle proxies do not drop connections."}'
+        )
+        self._check_string_accepted(
+            '{"action":"mem_propose","kind":"lesson","key":"lesson.tls.rotate",'
+            '"summary":"Rotate internal mTLS leaf certs every 30 days.",'
+            '"text":"Rotate internal mTLS leaf certs every 30 days via automated cron.",'
+            '"why":"Short cert lifetimes limit blast radius"}'
+        )
 
     def test_invalid_actions_rejected(self):
         st0 = self.masker.advance(self.masker.initial_state(), self.masker.tool_call_start_id)
@@ -54,6 +66,10 @@ class TestCachalotGrammarMasker(unittest.TestCase):
             '{"action":"mem_find","q":"test","budget":50}',
             '{"action":"mem_find","q":"test","budget":9999}',
             '{"action":"none","extra":1}',
+            # Summary alone without required text must be rejected
+            '{"action":"mem_propose","kind":"lesson","key":"lesson.tls.rotate","summary":"Rotate certs every 30 days."}',
+            # Duplicate summary after pre-summary must be rejected
+            '{"action":"mem_propose","kind":"lesson","key":"lesson.tls.rotate","summary":"Short summary","text":"Rotate internal mTLS leaf certs every 30 days.","summary":"Dup"}',
         ]
         for bad in bad_payloads:
             st = _advance_text(st0, bad)
